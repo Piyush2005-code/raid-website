@@ -41,13 +41,12 @@ export const SwipeCarousel = () => {
         className="flex snap-x gap-5 overflow-x-auto px-[max(var(--gutter),calc((100vw-100rem)/2+var(--gutter)))] [scroll-padding-inline:max(var(--gutter),calc((100vw-100rem)/2+var(--gutter)))]"
       >
         {photos.map((photo) => (
-          <li key={photo.src} className="w-[min(82vw,44rem)] flex-none snap-start">
+          <li key={photo.src} className="photo cut-img w-[min(82vw,44rem)] flex-none snap-start" style={{ "--cut": "40px" }}>
             <img
               src={photo.src}
               alt={photo.alt}
               loading="lazy"
-              className="cut-img aspect-[4/3] w-full object-cover"
-              style={{ "--cut": "40px" }}
+              className="aspect-[4/3] w-full object-cover"
             />
           </li>
         ))}

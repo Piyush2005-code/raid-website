@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const links = [
   { to: '/#about', label: 'About us' },
@@ -10,7 +10,19 @@ const links = [
 ];
 
 function Footer() {
+  const { pathname } = useLocation();
   return (
+    <>
+    {pathname !== '/contactus' && (
+      <section className="wrap flex flex-col items-center py-28 text-center sm:py-40">
+        <span data-spark className="dock mb-16" />
+        <div data-quiet>
+          <h2 className="title-xl">Come build with us</h2>
+          <p className="lede mx-auto mt-7">Bring a question, a paper or a half-finished idea.</p>
+        </div>
+        <Link to="/contactus" className="btn mt-10">Contact RAID</Link>
+      </section>
+    )}
     <footer className="border-t border-steel/25 bg-ink/85">
       <div className="wrap flex flex-col justify-between gap-12 py-14 md:flex-row md:items-end">
         <div>
@@ -31,6 +43,7 @@ function Footer() {
         </ul>
       </div>
     </footer>
+    </>
   );
 }
 

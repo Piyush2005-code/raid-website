@@ -1,9 +1,9 @@
 import React from 'react';
 import { VscGithubInverted } from 'react-icons/vsc';
 
-function ProjectCard({ project, onOpen }) {
+function ProjectCard({ project, onOpen, className = "" }) {
   return (
-    <li className="panel panel-live group flex flex-col" style={{ '--cut': '28px' }}>
+    <li className={`panel panel-live group flex flex-col ${className}`} style={{ '--cut': '28px' }}>
       <div className="cut-img m-1.5 aspect-[16/10] overflow-hidden bg-[#0d1822]" style={{ '--cut': '26px' }}>
         <img
           src={project.Image}

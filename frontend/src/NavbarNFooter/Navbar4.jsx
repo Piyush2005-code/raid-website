@@ -69,6 +69,7 @@ const Navbar = () => {
           <span /><span />
         </button>
       </div>
+      <span className="nav-progress" aria-hidden="true" />
       {isOpen && <div id="nav-mobile" className="nav-mobile">{items}</div>}
     </nav>
   );
