@@ -2,7 +2,6 @@ import React, { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import './App.css'
-import { usePanelTilt } from './spark/usePanelTilt';
 import SparkBackground from './spark/SparkBackground.jsx';
 import Navbar from './NavbarNFooter/Navbar4.jsx';
 import Footer from './NavbarNFooter/Footer.jsx';
@@ -26,33 +25,24 @@ function ScrollToPage() {
     return null;
 }
 
-/* Each new page opens out of a diamond, the shape of the spark. */
-function Pages() {
-    const { pathname } = useLocation();
-    return (
-        <main key={pathname} className="page">
-            <Routes>
-                <Route path="/" element={<Home/>} />
-                <Route path="/teams" element={<Team />} />
-                <Route path="/projects" element={<Project />} />
-                <Route path="/contactus" element={<Contactus />} />
-                <Route path="/Alumni" element={<Alumni />} />
-                <Route path="/achievements" element={<Achievements />} />
-                <Route path="/blogs" element={<BlogList />} />
-                <Route path="/blogs/:slug" element={<BlogPost />} />
-            </Routes>
-        </main>
-    );
-}
-
 export default function App() {
-    usePanelTilt();
     return (
         <MotionConfig reducedMotion="user">
             <BrowserRouter>
                 <SparkBackground/>
                 <Navbar/>
-                <Pages/>
+                <main>
+                    <Routes>
+                        <Route path="/" element={<Home/>} />
+                        <Route path="/teams" element={<Team />} />
+                        <Route path="/projects" element={<Project />} />
+                        <Route path="/contactus" element={<Contactus />} />
+                        <Route path="/Alumni" element={<Alumni />} />
+                        <Route path="/achievements" element={<Achievements />} />
+                        <Route path="/blogs" element={<BlogList />} />
+                        <Route path="/blogs/:slug" element={<BlogPost />} />
+                    </Routes>
+                </main>
                 <ScrollToPage/>
                 <Footer/>
             </BrowserRouter>

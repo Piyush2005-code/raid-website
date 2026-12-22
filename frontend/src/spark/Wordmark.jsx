@@ -20,8 +20,6 @@ const LETTERS = [
   { fill: 'foot', d: 'M433 728H600L563 772H468Z' },
 ];
 
-const DEPTH_LAYERS = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]; // back to front
-
 const GRADIENTS = {
   stem: [[0, '#12405f'], [0.42, '#5f9fbd'], [0.62, '#efe0cd'], [0.78, '#ffd07a'], [1, '#ff9a4d']],
   rTop: [[0, '#d2623c'], [1, '#ffc79a']],
@@ -38,39 +36,18 @@ export default function Wordmark({ className = '' }) {
   const svgRef = useRef(null);
   const glintRef = useRef(null);
 
-  // The cursor throws an ember glint on the metal and turns the letters slightly.
+  // An ember glint on the metal follows the cursor.
   useEffect(() => {
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const depth = { x: 0.4, y: 1.7, toX: 0.4, toY: 1.7 };
-    let frame = 0;
-
-    const turn = () => {
-      depth.x += (depth.toX - depth.x) * 0.1;
-      depth.y += (depth.toY - depth.y) * 0.1;
-      svgRef.current?.style.setProperty('--depth-x', `${depth.x.toFixed(3)}px`);
-      svgRef.current?.style.setProperty('--depth-y', `${depth.y.toFixed(3)}px`);
-      const moving = Math.abs(depth.toX - depth.x) + Math.abs(depth.toY - depth.y) > 0.01;
-      frame = moving ? requestAnimationFrame(turn) : 0;
-    };
-
     const onMove = (event) => {
       const svg = svgRef.current;
       const matrix = svg?.getScreenCTM();
-      if (!matrix || svg.getBoundingClientRect().bottom < 0) return;
+      if (!matrix || !glintRef.current) return;
       const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-      glintRef.current?.setAttribute('cx', point.x);
-      glintRef.current?.setAttribute('cy', point.y);
-      if (still) return;
-      depth.toX = (0.5 - event.clientX / window.innerWidth) * 5;
-      depth.toY = 1.7 + (0.5 - event.clientY / window.innerHeight) * 2.4;
-      if (!frame) frame = requestAnimationFrame(turn);
+      glintRef.current.setAttribute('cx', point.x);
+      glintRef.current.setAttribute('cy', point.y);
     };
-
     window.addEventListener('pointermove', onMove, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('pointermove', onMove);
-    };
+    return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
   return (
@@ -81,9 +58,6 @@ export default function Wordmark({ className = '' }) {
             {stops.map(([at, color]) => <stop key={at} offset={at} stopColor={color} />)}
           </linearGradient>
         ))}
-        <linearGradient id="wm-side" gradientUnits="userSpaceOnUse" x1="0" y1="80" x2="0" y2="830">
-          <stop offset="0" stopColor="#0c2c3f" /><stop offset="0.5" stopColor="#3b2f33" /><stop offset="1" stopColor="#6e2a17" />
-        </linearGradient>
         <linearGradient id="wm-foot"><stop offset="0.46" stopColor="#ffdfae" /><stop offset="0.46" stopColor="#2fe0f5" /></linearGradient>
         <linearGradient id="wm-core"><stop offset="0" stopColor="#2fe0f5" /><stop offset="1" stopColor="#8ff2ff" /></linearGradient>
         <linearGradient id="wm-ember"><stop offset="0" stopColor="#ff6b3d" /><stop offset="1" stopColor="#ff8a5c" /></linearGradient>
@@ -96,15 +70,8 @@ export default function Wordmark({ className = '' }) {
         </mask>
       </defs>
       <g mask="url(#wm-reveal)">
-        {DEPTH_LAYERS.map((layer) => (
-          <g key={layer} className="wordmark-depth" style={{ '--layer': layer }} fill="url(#wm-side)">
-            {LETTERS.map(({ d, fillRule }) => <path key={d} d={d} fillRule={fillRule} />)}
-          </g>
-        ))}
         {LETTERS.map(({ fill, ...shape }) => <path key={shape.d} {...shape} fill={`url(#wm-${fill})`} />)}
-        <g fill="url(#wm-glint)">
-          {LETTERS.map(({ d, fillRule }) => <path key={d} d={d} fillRule={fillRule} />)}
-        </g>
+        {LETTERS.map(({ fill, ...shape }) => <path key={shape.d} {...shape} fill="url(#wm-glint)" />)}
       </g>
       <path data-spark="hero" d="M570 157L636 223L570 289L504 223Z" fill="none" />
     </svg>

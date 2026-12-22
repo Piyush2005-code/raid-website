@@ -121,11 +121,7 @@ a {
   --fill: var(--panel);
   position: relative;
   isolation: isolate;
-  /* Edges catch the light of the spark (cyan) and the cursor (warm). */
-  background:
-    radial-gradient(220px circle at var(--pointer-at, -999px -999px), var(--sand), rgba(255, 107, 61, 0.5) 45%, transparent),
-    radial-gradient(460px circle at var(--spark-at, -999px -999px), var(--core), rgba(47, 224, 245, 0.35) 45%, transparent),
-    var(--edge);
+  background: var(--edge);
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
   transition: background 0.35s var(--ease);
 }
@@ -196,13 +192,6 @@ a {
 .btn-quiet[aria-pressed='true']::before { background: var(--core); }
 .btn-quiet:focus-visible { outline-color: var(--core); }
 
-.btn-small {
-  --cut: 9px;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.1rem;
-  font-size: 1rem;
-}
-
 .text-link {
   color: var(--core);
   text-decoration: underline;
@@ -233,11 +222,6 @@ a {
    HERO: the first light spreads across the logo from the spark
    ═══════════════════════════════════════════════════════════════ */
 .wordmark { display: block; width: 100%; height: auto; overflow: visible; }
-
-/* Each layer sits a little further back; the pointer shifts them (see Wordmark). */
-.wordmark-depth {
-  transform: translate(calc(var(--depth-x, 0.4px) * var(--layer)), calc(var(--depth-y, 1.7px) * var(--layer)));
-}
 
 .wordmark-reveal {
   transform-origin: 570px 220px;
@@ -270,131 +254,3 @@ a {
 .detail::backdrop { background: rgba(2, 4, 7, 0.82); }
 .detail[open] { animation: rise 0.35s var(--ease); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-
-/* ═══════════════════════════════════════════════════════════════
-   ROUTE MAP: stops joined by traces, one drawing for phones and one
-   for wider screens
-   ═══════════════════════════════════════════════════════════════ */
-.route-map { position: relative; height: 410px; }
-.route-traces { position: absolute; inset: 0; width: 100%; height: 100%; }
-.route-wide { display: none; }
-
-.route-trace {
-  fill: none;
-  stroke: rgba(111, 163, 189, 0.55);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-.route-lit {
-  stroke: var(--core);
-  stroke-width: 3;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
-}
-.route-lit.on { opacity: 1; }
-
-.route-stop {
-  position: absolute;
-  left: var(--tall-x);
-  top: var(--tall-y);
-  display: grid;
-  place-items: center;
-  width: 7rem;
-  height: 64px;
-  translate: -50% -50%;
-}
-.route-node {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  color: var(--ink);
-  background: var(--ink);
-  border: 2px solid var(--sand);
-  rotate: 45deg;
-  transition: scale 0.25s var(--ease), border-color 0.25s;
-}
-.route-node.on { background: var(--core); border-color: var(--core); }
-.route-node svg { rotate: -45deg; }
-.route-stop:hover .route-node { scale: 1.25; border-color: var(--core); }
-
-/* Its width sets the size of the spark that lands here. */
-.route-dock { width: 52px; height: 52px; }
-
-.route-label {
-  position: absolute;
-  top: calc(50% + 30px);
-  width: max-content;
-  max-width: 7rem;
-  padding: 1px 6px;
-  font-family: var(--font-head);
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.15;
-  text-align: center;
-  background: var(--ink);
-}
-.route-stop[aria-selected='true'] .route-label { color: var(--core); }
-
-@media (min-width: 768px) {
-  .route-map { height: 340px; }
-  .route-tall { display: none; }
-  .route-wide { display: block; }
-  .route-stop { left: var(--wide-x); top: var(--wide-y); width: 9rem; }
-  .route-dock { width: 68px; height: 68px; }
-  .route-label { top: calc(50% + 34px); max-width: none; font-size: 1.1rem; background: none; }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   MOVEMENT
-   Scroll effects follow the scrollbar itself, and browsers without
-   scroll-driven animations simply show everything in place.
-   ═══════════════════════════════════════════════════════════════ */
-@media (prefers-reduced-motion: no-preference) {
-  .page { animation: open-page 0.75s cubic-bezier(0.6, 0, 0.2, 1); }
-
-  .panel-live {
-    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    transition: background 0.35s var(--ease), transform 0.35s var(--ease);
-  }
-
-  .btn svg { transition: transform 0.3s var(--ease); }
-  .btn:hover svg { transform: translateX(3px); }
-  .btn:active { transform: scale(0.97); }
-
-  @supports (animation-timeline: view()) {
-    /* Headings are cut open along the logo's diagonal. */
-    .title-lg {
-      animation: cut-open linear both;
-      animation-timeline: view();
-      animation-range: entry 20px entry 300px;
-    }
-
-    .panel:not(.panel-still) {
-      animation: lift linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 260px;
-    }
-
-    .photo img {
-      animation: pan linear both;
-      animation-timeline: view(inline);
-    }
-  }
-}
-
-@keyframes open-page {
-  from { clip-path: polygon(50% 40vh, 50% 40vh, 50% 40vh, 50% 40vh); }
-  to   { clip-path: polygon(50% calc(40vh - 170vmax), calc(50% + 170vmax) 40vh, 50% calc(40vh + 170vmax), calc(50% - 170vmax) 40vh); }
-}
-@keyframes cut-open {
-  from { clip-path: polygon(-5% -25%, 0% -25%, -15% 130%, -5% 130%); }
-  to   { clip-path: polygon(-5% -25%, 125% -25%, 110% 130%, -5% 130%); }
-}
-@keyframes lift {
-  from { opacity: 0; translate: 0 70px; }
-}
-@keyframes pan {
-  from { transform: scale(1.18) translateX(7%); }
-  to   { transform: scale(1.18) translateX(-7%); }
-}

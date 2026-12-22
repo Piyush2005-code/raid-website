@@ -46,7 +46,7 @@ function Contactus() {
       </PageHeader>
 
       <div className="wrap">
-        <form onSubmit={onSubmit} className="panel panel-still grid max-w-3xl gap-6 p-6 sm:grid-cols-2 sm:p-10" style={{ '--cut': '34px' }}>
+        <form onSubmit={onSubmit} className="panel grid max-w-3xl gap-6 p-6 sm:grid-cols-2 sm:p-10" style={{ '--cut': '34px' }}>
           {fields.map(({ name, label, ...input }) => (
             <div key={name}>
               <label htmlFor={name} className="mb-2 block font-head text-lg font-semibold">{label}</label>

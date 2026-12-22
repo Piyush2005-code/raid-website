@@ -104,7 +104,7 @@ export default function BlogPost() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="panel panel-still p-6 sm:p-10 md:p-14"
+          className="panel p-6 sm:p-10 md:p-14"
           style={{ '--cut': '36px', '--fill': 'rgba(6, 10, 16, 0.96)' }}
         >
           {/* Hero Image if available */}

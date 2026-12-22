@@ -27,7 +27,7 @@ const Modal = ({ item, onClose, linkLabel }) => {
       onClick={(event) => { if (event.target === dialogRef.current) onClose(); }}
     >
       {item && (
-        <div className="panel panel-still max-h-[88dvh] overflow-y-auto" style={{ '--cut': '34px', '--fill': '#080e15', '--edge': '#3c5f72' }}>
+        <div className="panel max-h-[88dvh] overflow-y-auto" style={{ '--cut': '34px', '--fill': '#080e15', '--edge': '#3c5f72' }}>
           <div className="relative">
             <img src={item.Image} alt="" className="h-56 w-full object-cover sm:h-80" />
             <button

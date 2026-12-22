@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { createCircuitTextures, TILE_CSS } from './circuitTexture';
-import { lightPanels } from './lightPanels';
 import { FRAGMENT, VERTEX } from './shaders';
 
 /**
@@ -12,7 +11,7 @@ import { FRAGMENT, VERTEX } from './shaders';
  * down the page as you scroll. The width of that element sets the spark's size.
  *
  * Mark text that sits straight on the background with `data-quiet`, and the
- * board dims behind it. Dispatch `spark:wave` on `window` to send out a wave.
+ * board dims behind it.
  */
 
 // Start sharp, and drop a step while the device cannot hold about 45 fps.
@@ -229,7 +228,6 @@ export default function SparkBackground() {
       if (!still.matches) watchSpeed(delta);
       last = now;
       step(delta);
-      lightPanels(state, height);
       renderer.draw(state);
       if (!still.matches && !document.hidden) frame = requestAnimationFrame(tick);
     };
@@ -261,7 +259,6 @@ export default function SparkBackground() {
     };
     const onLeave = () => { pointerTarget = 0; };
     const onDown = (event) => { if (!still.matches) wave(event.clientX, event.clientY, 0.6); };
-    const onSparkWave = () => { if (!still.matches) wave(state.x, state.y, 1.1); };
     const onVisible = () => { last = 0; request(); };
     const onContextLost = (event) => {
       event.preventDefault();
@@ -276,7 +273,6 @@ export default function SparkBackground() {
     window.addEventListener('pointerdown', onDown, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
     document.addEventListener('visibilitychange', onVisible);
-    window.addEventListener('spark:wave', onSparkWave);
     still.addEventListener('change', request);
     canvas.addEventListener('webglcontextlost', onContextLost);
 
@@ -288,7 +284,6 @@ export default function SparkBackground() {
       window.removeEventListener('pointerdown', onDown);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', onVisible);
-      window.removeEventListener('spark:wave', onSparkWave);
       still.removeEventListener('change', request);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       waveRef.current = () => {};
