@@ -272,6 +272,80 @@ a {
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
 /* ═══════════════════════════════════════════════════════════════
+   ROUTE MAP: stops joined by traces, one drawing for phones and one
+   for wider screens
+   ═══════════════════════════════════════════════════════════════ */
+.route-map { position: relative; height: 410px; }
+.route-traces { position: absolute; inset: 0; width: 100%; height: 100%; }
+.route-wide { display: none; }
+
+.route-trace {
+  fill: none;
+  stroke: rgba(111, 163, 189, 0.55);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.route-lit {
+  stroke: var(--core);
+  stroke-width: 3;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+.route-lit.on { opacity: 1; }
+
+.route-stop {
+  position: absolute;
+  left: var(--tall-x);
+  top: var(--tall-y);
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 64px;
+  translate: -50% -50%;
+}
+.route-node {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--ink);
+  background: var(--ink);
+  border: 2px solid var(--sand);
+  rotate: 45deg;
+  transition: scale 0.25s var(--ease), border-color 0.25s;
+}
+.route-node.on { background: var(--core); border-color: var(--core); }
+.route-node svg { rotate: -45deg; }
+.route-stop:hover .route-node { scale: 1.25; border-color: var(--core); }
+
+/* Its width sets the size of the spark that lands here. */
+.route-dock { width: 52px; height: 52px; }
+
+.route-label {
+  position: absolute;
+  top: calc(50% + 30px);
+  width: max-content;
+  max-width: 7rem;
+  padding: 1px 6px;
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  background: var(--ink);
+}
+.route-stop[aria-selected='true'] .route-label { color: var(--core); }
+
+@media (min-width: 768px) {
+  .route-map { height: 340px; }
+  .route-tall { display: none; }
+  .route-wide { display: block; }
+  .route-stop { left: var(--wide-x); top: var(--wide-y); width: 9rem; }
+  .route-dock { width: 68px; height: 68px; }
+  .route-label { top: calc(50% + 34px); max-width: none; font-size: 1.1rem; background: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
    MOVEMENT
    Scroll effects follow the scrollbar itself, and browsers without
    scroll-driven animations simply show everything in place.
