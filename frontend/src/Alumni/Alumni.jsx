@@ -1,43 +1,20 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Data from "./AlumniData.js";
-import Aos from "aos";
-import "aos/dist/aos.css";
-import Example from "./AlumniCard";
+import PageHeader from "../components/PageHeader";
+import PersonCard from "../components/PersonCard";
 
 function Alumni() {
-  useEffect(() => {
-    Aos.init({ duration: 700 });
-  }, []);
-
   return (
-    <div className="min-h-screen pb-40 pt-32">
-      {/* ── Header Section ── */}
-      <div className="flex flex-col items-center justify-center px-6 text-center" data-aos="fade-up">
-        <span className="mb-4 block font-mono text-[0.65rem] tracking-[0.22em] text-gray-500 uppercase">
-          The Legacy
-        </span>
-        <h1 className="font-head text-5xl font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl">
-          Our Alumni
-        </h1>
-        <p className="mt-6 max-w-2xl font-body text-sm leading-relaxed text-gray-400 sm:text-base">
-          Our esteemed alumni pioneered RAID, the AI society of IIT Jodhpur, and their visionary leadership still inspires innovation today.
-        </p>
-      </div>
-
-      {/* ── Pioneers ── */}
-      <div className="mt-20 flex items-center justify-center gap-4 px-6" data-aos="fade-up">
-        <div className="h-px w-12 bg-white/10 md:w-32" />
-        <h2 className="font-head text-lg font-bold tracking-widest text-gray-300 md:text-xl uppercase">
-          Pioneers of RAID
-        </h2>
-        <div className="h-px w-12 bg-white/10 md:w-32" />
-      </div>
-
-      <div className="mx-auto mt-8 flex max-w-7xl flex-wrap justify-center gap-8 px-6" data-aos="fade-up">
-        {Data.map((person) => (
-          <Example key={person.id} person={person} />
-        ))}
-      </div>
+    <div className="pb-32">
+      <PageHeader title="Our alumni">
+        They pioneered RAID, the AI society of IIT Jodhpur, and their leadership still shapes what we do.
+      </PageHeader>
+      <section className="wrap">
+        <h2 className="mb-8 text-3xl sm:text-4xl">Pioneers of RAID</h2>
+        <ul className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-6 md:grid-cols-3 xl:grid-cols-4">
+          {Data.map((person) => <PersonCard key={person.id} person={person} />)}
+        </ul>
+      </section>
     </div>
   );
 }

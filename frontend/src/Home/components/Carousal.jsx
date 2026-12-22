@@ -1,138 +1,57 @@
-import React, { useEffect, useState } from "react";
-import { motion, useMotionValue } from "framer-motion";
+import React, { useRef } from "react";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
-const imgs = [
-  "/assets/Raid1.jpeg",
-  "/assets/Raid2.jpeg",
-  "/assets/Raid3.jpeg",
-  "/assets/Raid4.jpeg",
-  "/assets/Raid5.jpeg",
+const photos = [
+  { src: "/assets/Raid3.jpeg", alt: "RAID members together after a session" },
+  { src: "/assets/Raid1.jpeg", alt: "A RAID talk in a full lecture hall" },
+  { src: "/assets/Raid5.jpeg", alt: "Members gathered around a paper on screen" },
+  { src: "/assets/Raid2.jpeg", alt: "A presenter explaining slides to the class" },
+  { src: "/assets/Raid4.jpeg", alt: "The RAID team in the meeting room" },
 ];
 
-const ONE_SECOND = 400;
-const AUTO_DELAY = ONE_SECOND * 10;
-const DRAG_BUFFER = 50;
-
-const SPRING_OPTIONS = {
-  type: "spring",
-  mass: 3,
-  stiffness: 400,
-  damping: 50,
-};
-
 export const SwipeCarousel = () => {
-  const [imgIndex, setImgIndex] = useState(0);
+  const stripRef = useRef(null);
 
-  const dragX = useMotionValue(0);
-
-  useEffect(() => {
-    const intervalRef = setInterval(() => {
-      const x = dragX.get();
-
-      if (x === 0) {
-        setImgIndex((pv) => {
-          if (pv === imgs.length - 1) {
-            return 0;
-          }
-          return pv + 1;
-        });
-      }
-    }, AUTO_DELAY);
-
-    return () => clearInterval(intervalRef);
-  }, []);
-
-  const onDragEnd = () => {
-    const x = dragX.get();
-
-    if (x <= -DRAG_BUFFER && imgIndex < imgs.length - 1) {
-      setImgIndex((pv) => pv + 1);
-    } else if (x >= DRAG_BUFFER && imgIndex > 0) {
-      setImgIndex((pv) => pv - 1);
-    }
+  const move = (direction) => {
+    const strip = stripRef.current;
+    const slide = strip.firstElementChild.getBoundingClientRect().width;
+    strip.scrollBy({ left: direction * slide, behavior: "smooth" });
   };
 
   return (
-    
-    <div className="relative overflow-hidden bg-black py-8">
-        <h2 className="flex justify-center mt-6 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-          Memories
-        </h2>
-        <p className="mx-12 pb-12 flex justify-center text-center mt-8 leading-relaxed text-gray-300">
-        RAID creates lasting memories through collaborative projects and inspiring interactions, making the journey in AI both memorable and meaningful.
-        </p>
-      <motion.div
-        drag="x"
-        dragConstraints={{
-          left: 0,
-          right: 0,
-        }}
-        style={{
-          x: dragX,
-        }}
-        animate={{
-          translateX: `-${imgIndex * 100}%`,
-        }}
-        transition={SPRING_OPTIONS}
-        onDragEnd={onDragEnd}
-        className="flex cursor-grab items-center active:cursor-grabbing"
+    <section className="py-20" aria-label="Memories">
+      <div className="wrap mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div data-quiet>
+          <h2 className="title-lg">Memories</h2>
+          <p className="lede mt-5">Talks, paper sessions and the people who made them.</p>
+        </div>
+        <div className="flex gap-3">
+          <button type="button" className="btn btn-quiet !px-4" onClick={() => move(-1)} aria-label="Previous photo">
+            <FiArrowLeft size={20} />
+          </button>
+          <button type="button" className="btn btn-quiet !px-4" onClick={() => move(1)} aria-label="Next photo">
+            <FiArrowRight size={20} />
+          </button>
+        </div>
+      </div>
+      <ul
+        ref={stripRef}
+        tabIndex={0}
+        aria-label="Photos"
+        className="flex snap-x gap-5 overflow-x-auto px-[max(var(--gutter),calc((100vw-100rem)/2+var(--gutter)))] [scroll-padding-inline:max(var(--gutter),calc((100vw-100rem)/2+var(--gutter)))]"
       >
-        <Images imgIndex={imgIndex} />
-      </motion.div>
-
-      <Dots imgIndex={imgIndex} setImgIndex={setImgIndex} />
-      <GradientEdges />
-    </div>
-  );
-};
-
-const Images = ({ imgIndex }) => {
-  return (
-    <>
-      {imgs.map((imgSrc, idx) => {
-        return (
-          <motion.div
-            key={idx}
-            style={{
-              backgroundImage: `url(${imgSrc})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-            animate={{
-              scale: imgIndex === idx ? 0.95 : 0.85,
-            }}
-            transition={SPRING_OPTIONS}
-            className="aspect-video w-screen shrink-0 rounded-xl bg-neutral-800 object-cover"
-          />
-        );
-      })}
-    </>
-  );
-};
-
-const Dots = ({ imgIndex, setImgIndex }) => {
-  return (
-    <div className="mt-4 flex w-full justify-center gap-2">
-      {imgs.map((_, idx) => {
-        return (
-          <button
-            key={idx}
-            onClick={() => setImgIndex(idx)}
-            className={`h-3 w-3 rounded-full transition-colors ${
-              idx === imgIndex ? "bg-neutral-50" : "bg-neutral-500"
-            }`}
-          />
-        );
-      })}
-    </div>
-  );
-};
-
-const GradientEdges = () => {
-  return (
-    <>
-      <div className="pointer-events-none absolute bottom-0 left-0 top-0 w-[10vw] max-w-[100px] bg-gradient-to-r from-neutral-950/50 to-neutral-950/0" />
-      <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-[10vw] max-w-[100px] bg-gradient-to-l from-neutral-950/50 to-neutral-950/0" />
-    </>
+        {photos.map((photo) => (
+          <li key={photo.src} className="w-[min(82vw,44rem)] flex-none snap-start">
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              className="cut-img aspect-[4/3] w-full object-cover"
+              style={{ "--cut": "40px" }}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 };

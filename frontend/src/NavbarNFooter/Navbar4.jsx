@@ -1,64 +1,75 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import './Navbar.css';
+
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/teams', label: 'Team' },
+  { to: '/Alumni', label: 'Alumni' },
+  { to: '/achievements', label: 'Achievements' },
+  { to: '/blogs', label: 'Blogs' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
 
-  /* ── Scroll detection for glass effect ── */
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const closeMenu = () => setIsOpen(false);
+  useEffect(() => setIsOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (event) => event.key === 'Escape' && setIsOpen(false);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen]);
+
+  const items = (
+    <>
+      {links.map(({ to, label }) => (
+        <NavLink key={to} to={to} end={to === '/'} className="nav-link" onClick={() => setIsOpen(false)}>
+          {label}
+        </NavLink>
+      ))}
+      <Link to="/contactus" className="btn btn-quiet nav-cta" onClick={() => setIsOpen(false)}>Contact</Link>
+    </>
+  );
 
   return (
-    <nav className={`raid-nav${scrolled ? ' scrolled' : ''}`}>
+    <nav className={`raid-nav${scrolled ? ' scrolled' : ''}${isOpen ? ' open' : ''}`} aria-label="Main">
       <div className="nav-inner">
-
-        {/* ── Logo ── */}
-        <Link to="/" className="nav-logo" onClick={closeMenu}>
-          <img src="/RAID_logo.jpeg" alt="RAID" className="nav-logo-img" />
-          <span className="nav-logo-text">RAID</span>
+        <Link to="/" className="nav-logo" onClick={() => setIsOpen(false)}>
+          <svg viewBox="-12 -12 24 24" width="26" height="26" aria-hidden="true">
+            <path d="M0-11L11 0L0 11L-11 0Z" fill="#071019" stroke="#ffd3a1" strokeWidth="1.4" />
+            <path d="M0-6L6 0L0 6L-6 0Z" fill="#2fe0f5" />
+          </svg>
+          RAID
         </Link>
-
-        {/* ── Desktop links ── */}
-        <div className="nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/projects">Projects</Link>
-          <Link to="/teams">Team</Link>
-          <Link to="/Alumni">Alumni</Link>
-          <Link to="/achievements">Achievements</Link>
-          <Link to="/blogs">Blogs</Link>
-          <Link to="/contactus" className="nav-cta">Contact</Link>
-        </div>
-
-        {/* ── Mobile hamburger ── */}
+        <div className="nav-links" data-quiet>{items}</div>
         <button
-          className="nav-hamburger"
-          aria-label="Toggle navigation menu"
+          type="button"
+          className="nav-toggle"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
-          onClick={() => setIsOpen(prev => !prev)}
+          aria-controls="nav-mobile"
+          onClick={() => setIsOpen((open) => !open)}
         >
-          <span className={`hamburger-line${isOpen ? ' open' : ''}`} />
-          <span className={`hamburger-line${isOpen ? ' open' : ''}`} />
-          <span className={`hamburger-line${isOpen ? ' open' : ''}`} />
+          <span /><span />
         </button>
       </div>
-
-      {/* ── Mobile menu ── */}
-      <div className={`nav-mobile${isOpen ? ' open' : ''}`} aria-hidden={!isOpen}>
-        <Link to="/" onClick={closeMenu}>Home</Link>
-        <Link to="/projects" onClick={closeMenu}>Projects</Link>
-        <Link to="/teams" onClick={closeMenu}>Team</Link>
-        <Link to="/Alumni" onClick={closeMenu}>Alumni</Link>
-        <Link to="/achievements" onClick={closeMenu}>Achievements</Link>
-        <Link to="/blogs" onClick={closeMenu}>Blogs</Link>
-        <Link to="/contactus" onClick={closeMenu}>Contact</Link>
-      </div>
+      {isOpen && <div id="nav-mobile" className="nav-mobile">{items}</div>}
     </nav>
   );
 };

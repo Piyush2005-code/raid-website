@@ -1,81 +1,256 @@
-/* ── Global CSS variables ── */
-:root {
-  /* Typography */
-  --font-head:  'Space Grotesk', system-ui, sans-serif;
-  --font-body:  'Inter', system-ui, sans-serif;
-  --font-mono:  'JetBrains Mono', 'Fira Code', monospace;
-  --font-ui:    'Inter', system-ui, sans-serif;
-
-  /* Colour palette (matches DimensionalField theme) */
-  --bg:         #0b101e;   /* vibrant deep dark blue */
-  --txt:        #f0f0f0;
-  --muted:      #8a8fa8;
-  --border:     rgba(255, 255, 255, 0.08);
-  --accent:     #00FFCC;   /* cyan-green */
-  --cyan:       #22d3ee;   /* tailwind cyan-400 */
-  --cyan2:      #818cf8;   /* indigo */
-  --glow-c:     rgba(0, 255, 204, 0.4);
-}
-
 /* ── Tailwind layers ── */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── Base resets / global font application ── */
-html, body {
-  height: 100%;
-  background-color: var(--bg);
-  background-image: linear-gradient(rgba(11, 16, 30, 0.7), rgba(11, 16, 30, 0.7)), url('/bg-pattern.png');
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: center;
-  color: var(--txt);
+/* ═══════════════════════════════════════════════════════════════
+   TOKENS: every color comes from the RAID logo
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --font-head: 'Chakra Petch', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-  /* Apply Inter as the default body font */
+  --ink:    #04060a;   /* the logo's black, a touch blue */
+  --panel:  rgba(8, 14, 21, 0.9);
+  --edge:   rgba(111, 163, 189, 0.3);
+  --core:   #2fe0f5;   /* the spark */
+  --ember:  #ff6b3d;   /* the foot of the letters */
+  --sand:   #ffd3a1;   /* the middle of the letters */
+  --steel:  #6fa3bd;   /* the circuit traces */
+  --txt:    #f3eee7;
+  --muted:  #a9b8c4;
+
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --ease:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE
+   ═══════════════════════════════════════════════════════════════ */
+html {
+  background:
+    radial-gradient(60% 50% at 75% 25%, #0a2a35 0%, transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, #24100a 0%, transparent 70%),
+    var(--ink);
+  scroll-padding-top: 6rem;
+}
+
+/* Clear, so the canvas behind the page shows through. */
+body {
+  min-height: 100vh;
+  background: transparent;
+  color: var(--txt);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Headings → Space Grotesk */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-head);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-/* Mono / code elements → JetBrains Mono */
-code, pre, kbd, samp, .font-mono {
-  font-family: var(--font-mono);
-}
-
-/* Scrollbar hidden globally */
-::-webkit-scrollbar {
-  display: none;
-}
 * {
   scrollbar-width: none;
   margin: 0;
   box-sizing: border-box;
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+}
+
 a {
-  color: white;
+  color: inherit;
   text-decoration: none;
 }
 
-input:focus-visible {
-  outline: none;
+::selection {
+  background: var(--ember);
+  color: var(--ink);
 }
 
-/* ── Tailwind typography override — ensures Tailwind prose classes
-       also use our fonts ── */
-@layer base {
-  body {
-    @apply font-sans;
+:focus-visible {
+  outline: 2px solid var(--core);
+  outline-offset: 4px;
+}
+
+.spark-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LAYOUT AND TYPE
+   ═══════════════════════════════════════════════════════════════ */
+.wrap {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.title-xl { font-size: clamp(3rem, 8.2vw, 7.5rem); line-height: 0.92; }
+.title-lg { font-size: clamp(2.4rem, 5.4vw, 4.75rem); line-height: 0.98; }
+.lede     { max-width: 34rem; font-size: clamp(1.05rem, 1.35vw, 1.25rem); color: var(--muted); }
+
+/* Reserves the space where the spark docks. Its width sets the spark's size. */
+.dock {
+  display: block;
+  flex: none;
+  width: clamp(3.5rem, 8vw, 7rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PANELS: the logo's 45 degree cut corners
+   ═══════════════════════════════════════════════════════════════ */
+.panel {
+  --cut: 22px;
+  --fill: var(--panel);
+  position: relative;
+  isolation: isolate;
+  background: var(--edge);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  transition: background 0.35s var(--ease);
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--fill);
+  clip-path: inherit;
+}
+.panel-live:hover,
+.panel-live:focus-within { background: linear-gradient(135deg, var(--core), var(--sand) 55%, var(--ember)); }
+
+/* A clipped element cuts off an outer outline, so draw it inside. */
+.panel:focus-visible,
+.btn:focus-visible { outline-offset: -5px; }
+
+.cut-img {
+  --cut: 22px;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════════════════════ */
+.btn {
+  --cut: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.6rem;
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  background: linear-gradient(100deg, var(--sand), var(--ember)) 0 0 / 160% 100%;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  cursor: pointer;
+  transition: background-position 0.4s var(--ease), color 0.2s;
+}
+.btn:hover { background-position: 100% 0; }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn:focus-visible { outline-color: var(--ink); }
+
+.btn-quiet {
+  position: relative;
+  isolation: isolate;
+  color: var(--txt);
+  background: var(--steel);
+}
+.btn-quiet::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: #0a131c;
+  clip-path: inherit;
+  transition: background 0.25s;
+}
+.btn-quiet:hover,
+.btn-quiet[aria-pressed='true'] { background: var(--core); }
+.btn-quiet:hover::before { background: #0c2430; }
+.btn-quiet[aria-pressed='true'] { color: var(--ink); }
+.btn-quiet[aria-pressed='true']::before { background: var(--core); }
+.btn-quiet:focus-visible { outline-color: var(--core); }
+
+.text-link {
+  color: var(--core);
+  text-decoration: underline;
+  text-decoration-color: rgba(47, 224, 245, 0.35);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+}
+.text-link:hover { text-decoration-color: currentColor; }
+
+/* ═══════════════════════════════════════════════════════════════
+   FORM FIELDS
+   ═══════════════════════════════════════════════════════════════ */
+.field {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  color: var(--txt);
+  background: rgba(4, 6, 10, 0.75);
+  border: 1px solid rgba(111, 163, 189, 0.45);
+  border-radius: 2px;
+  transition: border-color 0.2s;
+}
+.field::placeholder { color: #8296a4; }
+.field:hover { border-color: var(--steel); }
+.field:focus { outline: none; border-color: var(--core); box-shadow: 0 0 0 1px var(--core); }
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO: the first light spreads across the logo from the spark
+   ═══════════════════════════════════════════════════════════════ */
+.wordmark { display: block; width: 100%; height: auto; overflow: visible; }
+
+.wordmark-reveal {
+  transform-origin: 570px 220px;
+  animation: ignite 1.5s cubic-bezier(0.5, 0, 0.3, 1) 0.15s backwards;
+}
+@keyframes ignite { from { transform: scale(0.03); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   DETAIL DIALOG
+   ═══════════════════════════════════════════════════════════════ */
+.detail {
+  width: min(46rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  color: var(--txt);
+  background: transparent;
+  border: 0;
+}
+.detail::backdrop { background: rgba(2, 4, 7, 0.82); }
+.detail[open] { animation: rise 0.35s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }

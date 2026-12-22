@@ -1,96 +1,44 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { VscGithubInverted } from 'react-icons/vsc';
-import { FiArrowUpRight } from 'react-icons/fi';
-import { motion } from 'framer-motion';
-import Aos from 'aos';
-import 'aos/dist/aos.css';
 
-function ProjectCard({ project, onClick }) {
-  useEffect(() => {
-    Aos.init({ duration: 900 });
-  }, []);
-
-  const wordLimit = 22;
-  const words = project.description.split(' ');
-  const isLong = words.length > wordLimit;
-  const preview = isLong ? words.slice(0, wordLimit).join(' ') + '…' : project.description;
-
+function ProjectCard({ project, onOpen }) {
   return (
-    <motion.div
-      data-aos="fade-up"
-      whileHover={{ y: -6, scale: 1.01 }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      onClick={onClick}
-      className="
-        group relative w-full max-w-sm cursor-pointer overflow-hidden rounded-2xl
-        border border-white/[0.07] bg-white/[0.025]
-        backdrop-blur-xl
-        shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_8px_32px_rgba(0,0,0,0.4)]
-        transition-all duration-300
-        hover:border-cyan-500/20 hover:bg-white/[0.04]
-        hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_60px_rgba(0,0,0,0.5),0_0_0_1px_rgba(34,211,238,0.06)]
-        mx-auto mt-8
-      "
-    >
-      {/* Cyan shimmer on hover — top edge */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-      {/* Image */}
-      <div className="relative overflow-hidden">
+    <li className="panel panel-live group flex flex-col" style={{ '--cut': '28px' }}>
+      <div className="cut-img m-1.5 aspect-[16/10] overflow-hidden bg-[#0d1822]" style={{ '--cut': '26px' }}>
         <img
           src={project.Image}
-          alt={project.name}
-          className="h-48 w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
-        {/* Vivid overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,6,8,0.9)] via-[rgba(5,6,8,0.3)] to-transparent" />
-        {/* Cyan side-glow on hover */}
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-indigo-500/0 opacity-0 transition-opacity duration-500 group-hover:from-cyan-500/[0.06] group-hover:to-indigo-500/[0.06] group-hover:opacity-100" />
       </div>
-
-      {/* Card body */}
-      <div className="p-5">
-        <div className="mb-3 flex items-start justify-between gap-3">
-          <h2 className="font-head text-base font-semibold leading-tight text-gray-100 transition-colors duration-200 group-hover:text-white">
-            {project.name}
-          </h2>
-          <a
-            href={project.Link}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={e => e.stopPropagation()}
-            className="
-              shrink-0 rounded-lg border border-white/[0.06] bg-white/[0.04] p-1.5
-              text-gray-500 transition-all duration-200
-              hover:border-cyan-500/30 hover:bg-cyan-500/[0.08] hover:text-cyan-400
-            "
+      <div className="flex flex-1 flex-col p-6 pt-4">
+        <h2 className="text-2xl [overflow-wrap:anywhere]">{project.name}</h2>
+        <p className="mt-3 line-clamp-3 text-mist">{project.description}</p>
+        <div className="mt-auto flex items-center justify-between pt-5">
+          {/* The button covers the card, so a click anywhere opens the details. */}
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={`Details: ${project.name}`}
+            className="font-head font-semibold text-core after:absolute after:inset-0 after:content-['']"
           >
-            <VscGithubInverted size={15} />
-          </a>
-        </div>
-
-        {/* Divider with gradient */}
-        <div className="mb-3 h-px bg-gradient-to-r from-white/[0.07] via-white/[0.04] to-transparent" />
-
-        <p className="font-body text-[0.78rem] leading-relaxed text-gray-500 group-hover:text-gray-400 transition-colors duration-200">
-          {preview}
-          {isLong && (
-            <button
-              onClick={e => { e.stopPropagation(); onClick(); }}
-              className="ml-1.5 font-medium text-cyan-500/70 hover:text-cyan-400 transition-colors"
+            Details
+          </button>
+          {project.Link && (
+            <a
+              href={project.Link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Source code: ${project.name}`}
+              className="relative z-10 grid h-11 w-11 place-items-center text-steel transition-colors hover:text-core"
             >
-              Read more
-            </button>
+              <VscGithubInverted size={20} />
+            </a>
           )}
-        </p>
-
-        {/* View details hint */}
-        <div className="mt-4 flex items-center gap-1.5 opacity-0 transition-all duration-300 group-hover:opacity-100">
-          <span className="font-mono text-[0.6rem] uppercase tracking-widest text-cyan-500">View details</span>
-          <FiArrowUpRight size={10} className="text-cyan-500" />
         </div>
       </div>
-    </motion.div>
+    </li>
   );
 }
 

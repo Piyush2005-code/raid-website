@@ -28,7 +28,7 @@ function parseFrontmatter(raw) {
   let i = 0;
 
   const unquote = (s) =>
-    s.replace(/^["']|["']$/g, '').trim();
+    s.trim().replace(/^["']|["']$/g, '');
 
   while (i < lines.length) {
     const line = lines[i];

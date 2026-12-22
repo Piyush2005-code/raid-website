@@ -19,7 +19,7 @@ export default function BlogPost() {
   if (!blog) return <Navigate to="/blogs" replace />;
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden pb-32 pt-28">
+    <div className="relative min-h-screen overflow-x-hidden pb-32 pt-36">
       {/* ── Ambient glow behind article ── */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-1/4 top-1/4 h-[600px] w-[600px] rounded-full bg-cyan-500/[0.025] blur-[200px]" />
@@ -37,7 +37,7 @@ export default function BlogPost() {
         >
           <Link
             to="/blogs"
-            className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-cyan-500 transition-colors hover:text-cyan-300"
+            className="inline-flex items-center gap-2 py-2 font-head font-semibold text-core transition-colors hover:text-white"
           >
             <FiArrowLeft size={14} />
             Back to Blogs
@@ -49,16 +49,18 @@ export default function BlogPost() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          data-quiet
           className="mb-12"
         >
-          <h1 className="mb-6 font-head text-4xl font-extrabold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
-            {blog.title}
-          </h1>
+          <div className="mb-8 flex items-start justify-between gap-8">
+            <h1 className="title-lg">{blog.title}</h1>
+            <span data-spark className="dock !w-14 sm:!w-20" />
+          </div>
 
-          <div className="flex flex-wrap items-center gap-4 border-t border-white/[0.07] pt-6">
+          <div className="flex flex-wrap items-center gap-4 border-t border-steel/30 pt-5 text-mist">
             {blog.date && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 font-mono text-[0.65rem] font-bold uppercase tracking-widest text-cyan-400">
-                <FiCalendar size={10} />
+              <span className="inline-flex items-center gap-2 text-sand">
+                <FiCalendar size={14} />
                 {blog.date}
               </span>
             )}
@@ -67,10 +69,10 @@ export default function BlogPost() {
             {blog.authors && blog.authors.length > 0 && (
               <div className="flex flex-wrap items-center gap-3">
                 {blog.authors.map((author, idx) => (
-                  <span key={idx} className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-gray-500">
-                    <FiUser size={11} />
+                  <span key={idx} className="flex items-center gap-2">
+                    <FiUser size={14} />
                     {author.url ? (
-                      <a href={author.url} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors">
+                      <a href={author.url} target="_blank" rel="noopener noreferrer" className="text-link">
                         {author.name}
                       </a>
                     ) : (
@@ -86,9 +88,9 @@ export default function BlogPost() {
                 {blog.tags.map(tag => (
                   <span
                     key={tag}
-                    className="flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-wider text-gray-500"
+                    className="flex items-center gap-1.5 text-sm"
                   >
-                    <FiTag size={8} />
+                    <FiTag size={12} />
                     {tag}
                   </span>
                 ))}
@@ -97,24 +99,23 @@ export default function BlogPost() {
           </div>
         </motion.div>
 
-        {/* ── Article body — liquid glass card ── */}
+        {/* ── Article body — panel ── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.025] p-6 sm:p-8 backdrop-blur-xl md:p-12 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_64px_rgba(0,0,0,0.5)]"
+          className="panel p-6 sm:p-10 md:p-14"
+          style={{ '--cut': '36px', '--fill': 'rgba(6, 10, 16, 0.96)' }}
         >
-          {/* Top shimmer */}
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
-
           {/* Hero Image if available */}
           {blog.heroImage && (
-            <div className="mb-10 w-full overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl">
+            <div className="cut-img mb-10 w-full overflow-hidden">
               <img 
                 src={blog.heroImage} 
                 alt="Blog Hero" 
                 className="w-full object-cover"
                 style={{ maxHeight: '600px' }}
+                onError={(event) => { event.currentTarget.parentElement.style.display = 'none'; }}
               />
             </div>
           )}
@@ -146,7 +147,7 @@ export default function BlogPost() {
                     }
                     if (embedUrl) {
                       return (
-                        <span className="relative my-8 block aspect-video w-full overflow-hidden rounded-2xl border border-white/[0.08] shadow-2xl">
+                        <span className="relative my-8 block aspect-video w-full overflow-hidden border border-steel/30">
                           <iframe
                             className="absolute inset-0 h-full w-full"
                             src={embedUrl}
@@ -187,7 +188,7 @@ export default function BlogPost() {
         >
           <Link
             to="/blogs"
-            className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-gray-600 transition-colors hover:text-cyan-400"
+            className="inline-flex items-center gap-2 py-2 font-head font-semibold text-core transition-colors hover:text-white"
           >
             <FiArrowLeft size={12} />
             All Posts

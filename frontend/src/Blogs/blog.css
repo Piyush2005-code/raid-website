@@ -2,10 +2,10 @@
 /* Notion-like typography for the blog posts */
 
 .notion-blog {
-  color: var(--foreground, #e2e8f0);
-  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
-  line-height: 1.65;
-  font-size: 1.05rem;
+  color: var(--txt);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  font-size: 1.125rem;
   word-wrap: break-word;
 }
 
@@ -13,7 +13,7 @@
 .notion-blog p {
   margin-top: 0.5rem;
   margin-bottom: 1.2rem;
-  color: oklch(0.85 0 0); /* Soft gray */
+  color: #d3dce2; /* Soft gray */
 }
 
 .notion-blog strong {
@@ -27,14 +27,14 @@
 }
 
 .notion-blog a {
-  color: var(--accent-steel, oklch(0.72 0.07 215));
+  color: var(--core);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .notion-blog a:hover {
-  border-bottom-color: var(--accent-steel, oklch(0.72 0.07 215));
+  border-bottom-color: var(--core);
 }
 
 /* Headings */
@@ -44,7 +44,7 @@
 .notion-blog h4,
 .notion-blog h5,
 .notion-blog h6 {
-  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  font-family: var(--font-head);
   color: oklch(0.95 0 0);
   margin-top: 1.5em;
   margin-bottom: 0.75em;
@@ -60,7 +60,7 @@
 
 .notion-blog h2 {
   font-size: 1.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(111, 163, 189, 0.22);
   padding-bottom: 0.3em;
   margin-top: 2.5rem;
 }
@@ -87,7 +87,7 @@
 .notion-blog li {
   margin-top: 0.3rem;
   margin-bottom: 0.3rem;
-  color: oklch(0.85 0 0);
+  color: #d3dce2;
 }
 
 .notion-blog ul {
@@ -102,7 +102,7 @@
 .notion-blog blockquote {
   margin: 1.5rem 0;
   padding: 0.5rem 1.2rem;
-  border-left: 3px solid var(--accent-steel, oklch(0.72 0.07 215));
+  border-left: 2px solid var(--ember);
   background: transparent;
   font-size: 1.15rem;
   font-style: italic;
@@ -113,20 +113,20 @@
 .notion-blog code {
   font-family: var(--font-mono, monospace);
   font-size: 0.85em;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(111, 163, 189, 0.22);
   padding: 0.2em 0.4em;
   border-radius: 4px;
-  color: var(--accent-steel, oklch(0.72 0.07 215));
+  color: var(--core);
 }
 
 .notion-blog pre {
   background-color: #0d0f14;
   padding: 1.2rem;
-  border-radius: 8px;
+  border-radius: 2px;
   overflow-x: auto;
   margin-top: 1.2rem;
   margin-bottom: 1.2rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(111, 163, 189, 0.22);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
@@ -142,10 +142,10 @@
 .notion-blog img {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 2px;
   margin: 2rem auto;
   display: block;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(111, 163, 189, 0.22);
 }
 
 /* Tables */
@@ -157,7 +157,7 @@
 
 .notion-blog th,
 .notion-blog td {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(111, 163, 189, 0.22);
   padding: 0.75rem 1rem;
   text-align: left;
 }
@@ -169,7 +169,7 @@
 }
 
 .notion-blog td {
-  color: oklch(0.85 0 0);
+  color: #d3dce2;
 }
 
 /* Horizontal Rule */
@@ -189,4 +189,9 @@
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.5rem 0;
+}
+
+/* A readable line length for text; code, tables and media keep the full width. */
+.notion-blog > :is(p, ul, ol, blockquote, h1, h2, h3, h4) {
+  max-width: 44rem;
 }
